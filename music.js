@@ -5,7 +5,7 @@
   const label = document.querySelector('#sound-label');
   const status = document.querySelector('#sound-status');
   if (![button, audio, label, status].every(Boolean)) return;
-  audio.volume = 0.25;
+  audio.volume = 0.65;
   let pending = false, failed = false, errorTimer;
   function sync() {
     const en = document.documentElement.lang === 'en';
