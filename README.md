@@ -8,6 +8,9 @@ Portafolio web de Jean Molina, estudiante de Ingeniería de Sistemas y aprendiz 
 - Habilidades: Python, JavaScript, HTML, CSS, SQL y GitHub.
 - Cuatro proyectos con enlaces a sus páginas web y repositorios públicos.
 - Tarjeta de perfil animada con CSS, compatible con la preferencia de movimiento reducido.
+- Selector español/inglés con preferencia de idioma guardada localmente.
+- Sonido ambiental generado con Web Audio, desactivado al abrir la página.
+- Rastro de partículas del cursor con Canvas, deshabilitado en dispositivos táctiles y con movimiento reducido.
 - Contacto mediante correo electrónico, LinkedIn y GitHub.
 - Diseño oscuro adaptable a computadores, tabletas y teléfonos.
 - Navegación móvil, enlaces accesibles y opción para copiar el correo.

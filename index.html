@@ -7,10 +7,11 @@
   <meta name="theme-color" content="#0b101b">
   <title>Jean Molina | Portafolio de desarrollo de software</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2">
-  <script src="script.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=3">
+  <script src="script.js?v=3" defer></script>
 </head>
 <body>
+  <canvas id="cursor-trail" aria-hidden="true"></canvas>
   <a class="skip-link" href="#inicio">Saltar al contenido</a>
   <header class="site-header">
     <div class="container nav-wrap">
@@ -19,6 +20,11 @@
       <nav id="navigation" aria-label="Navegación principal">
         <a href="#inicio">Inicio</a><a href="#sobre-mi">Sobre mí</a><a href="#habilidades">Habilidades</a><a href="#proyectos">Proyectos</a><a class="nav-contact" href="#contacto">Contacto <span aria-hidden="true">↗</span></a>
       </nav>
+      <div class="site-tools" aria-label="Preferencias del sitio">
+        <button id="language-toggle" class="tool-button" type="button" aria-label="Switch to English" title="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span id="language-code">EN</span></button>
+        <button id="sound-toggle" class="tool-button" type="button" aria-pressed="false" aria-label="Activar sonido ambiental" title="Activar sonido ambiental"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sound-muted" d="m16 10 5 5m0-5-5 5"/><path class="sound-playing" d="M16 9q4 3 0 6m3-9q7 6 0 12"/></svg><span id="sound-label">Sonido</span><span class="sound-dot"></span></button>
+      </div>
+      <span id="sound-status" class="visually-hidden" role="status"></span>
     </div>
   </header>
   <main id="inicio">
