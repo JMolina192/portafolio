@@ -188,7 +188,9 @@ function updateSoundUI() {
   soundButton.setAttribute('aria-pressed', String(soundEnabled));
   soundButton.setAttribute('aria-label', label);
   soundButton.title = label;
-  soundLabel.textContent = tr('Sonido');
+  const audioError = soundMessage === 'El navegador no pudo iniciar el sonido.';
+  soundLabel.textContent = audioError ? '!' : (soundEnabled ? (language === 'es' ? 'Sonido ON' : 'Sound ON') : (language === 'es' ? 'Sonido OFF' : 'Sound OFF'));
+  if (audioError) soundButton.title = tr(soundMessage);
   soundStatus.textContent = soundMessage ? tr(soundMessage) : '';
 }
 function setLanguage(next) {
@@ -213,63 +215,144 @@ let savedLanguage = 'es';
 try { savedLanguage = localStorage.getItem('portfolio-language') || 'es'; } catch {}
 setLanguage(savedLanguage);
 
-// Sonido ambiental original: síntesis de un acorde suave, sin audio externo.
-let audioContext, masterGain;
-let suspendTimer;
+// Night Circuit: groove instrumental original, sin grabaciones ni melodías externas.
+let audioContext, masterGain, musicBus, noiseBuffer;
+let musicTimer, suspendTimer, nextBeat, step = 0;
+let soundStarting = false;
+const beatDuration = 60 / 92;
+const chords = [
+  { root: 38, fifth: 45, notes: [53, 57, 60, 64], lead: [69, 72, 76, 74] },
+  { root: 43, fifth: 50, notes: [53, 57, 59, 64], lead: [71, 69, 76, 74] },
+  { root: 36, fifth: 43, notes: [52, 55, 59, 62], lead: [67, 71, 74, 72] },
+  { root: 45, fifth: 40, notes: [52, 55, 60, 64], lead: [76, 72, 69, 67] }
+];
+const hz = midi => 440 * 2 ** ((midi - 69) / 12);
+
 function createAmbience() {
   const Audio = window.AudioContext || window.webkitAudioContext;
   if (!Audio) throw new Error('Web Audio API unavailable');
   audioContext = new Audio();
   masterGain = audioContext.createGain();
   masterGain.gain.value = 0;
-  const filter = audioContext.createBiquadFilter();
-  filter.type = 'lowpass';
-  filter.frequency.value = 620;
-  filter.Q.value = 0.25;
-  filter.connect(masterGain);
-  masterGain.connect(audioContext.destination);
-  // Ondas suaves y modulación lenta para crear un ambiente, no una canción.
-  [110, 164.81, 220, 261.63, 329.63].forEach((frequency, i) => {
-    const oscillator = audioContext.createOscillator();
-    const voice = audioContext.createGain();
-    oscillator.type = i === 0 ? 'sine' : 'triangle';
-    oscillator.frequency.value = frequency;
-    oscillator.detune.value = i % 2 ? 2 : -2;
-    voice.gain.value = i === 0 ? .15 : .075;
-    const lfo = audioContext.createOscillator();
-    const depth = audioContext.createGain();
-    lfo.frequency.value = .08 + i * .028;
-    depth.gain.value = .025;
-    lfo.connect(depth).connect(voice.gain);
-    oscillator.connect(voice).connect(filter);
-    oscillator.start();
-    lfo.start();
-  });
+  musicBus = audioContext.createGain();
+  const compressor = audioContext.createDynamicsCompressor();
+  compressor.threshold.value = -16;
+  compressor.ratio.value = 3;
+  musicBus.connect(compressor).connect(masterGain).connect(audioContext.destination);
+  noiseBuffer = audioContext.createBuffer(1, audioContext.sampleRate, audioContext.sampleRate);
+  const data = noiseBuffer.getChannelData(0);
+  for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
 }
+
+function playNote(note, time, length, level, type = 'triangle', cutoff = 1700) {
+  const osc = audioContext.createOscillator();
+  const envelope = audioContext.createGain();
+  const filter = audioContext.createBiquadFilter();
+  osc.type = type;
+  osc.frequency.value = hz(note);
+  filter.type = 'lowpass';
+  filter.frequency.value = cutoff;
+  const attack = Math.min(.025, length / 4);
+  envelope.gain.setValueAtTime(0.0001, time);
+  envelope.gain.exponentialRampToValueAtTime(level, time + attack);
+  envelope.gain.exponentialRampToValueAtTime(0.0001, time + length);
+  osc.connect(filter).connect(envelope).connect(musicBus);
+  osc.start(time);
+  osc.stop(time + length + .015);
+}
+
+function kick(time) {
+  const osc = audioContext.createOscillator();
+  const envelope = audioContext.createGain();
+  osc.frequency.setValueAtTime(115, time);
+  osc.frequency.exponentialRampToValueAtTime(45, time + .12);
+  envelope.gain.setValueAtTime(.22, time);
+  envelope.gain.exponentialRampToValueAtTime(.0001, time + .19);
+  osc.connect(envelope).connect(musicBus);
+  osc.start(time); osc.stop(time + .2);
+}
+
+function percussion(time, level, cutoff, length) {
+  const source = audioContext.createBufferSource();
+  const filter = audioContext.createBiquadFilter();
+  const envelope = audioContext.createGain();
+  source.buffer = noiseBuffer;
+  filter.type = 'bandpass';
+  filter.frequency.value = cutoff;
+  filter.Q.value = .8;
+  envelope.gain.setValueAtTime(level, time);
+  envelope.gain.exponentialRampToValueAtTime(.0001, time + length);
+  source.connect(filter).connect(envelope).connect(musicBus);
+  source.start(time); source.stop(time + length + .01);
+}
+
+function scheduleStep(time, index) {
+  const position = index % 8;
+  const chord = chords[Math.floor(index / 8) % chords.length];
+  if (position === 0 || position === 4) kick(time);
+  if (position === 2 || position === 6) percussion(time, .12, 1600, .11);
+  percussion(time, position % 2 ? .045 : .025, 6500, .055);
+  if ([0, 3, 4, 7].includes(position)) {
+    const note = position === 3 ? chord.fifth : position === 7 ? chord.root + 12 : chord.root;
+    playNote(note, time, beatDuration * .48, .27, 'triangle', 850);
+  }
+  if (position === 1 || position === 5) {
+    chord.notes.forEach(note => playNote(note, time, beatDuration * 1.3, .045, 'triangle', 1250));
+  }
+  if (position === 2 || position === 6) {
+    const note = chord.lead[(Math.floor(index / 32) % 2) * 2 + (position === 6 ? 1 : 0)];
+    playNote(note, time + .025, beatDuration * .65, .065, 'sine', 2400);
+  }
+}
+
+function scheduleMusic() {
+  if (!soundEnabled || audioContext.state !== 'running') return;
+  // Avoid bursts of old beats if the browser throttles background timers.
+  if (nextBeat < audioContext.currentTime - .1) nextBeat = audioContext.currentTime + .04;
+  while (nextBeat < audioContext.currentTime + .16) {
+    scheduleStep(nextBeat, step++);
+    nextBeat += beatDuration / 2;
+  }
+}
+
 soundButton.addEventListener('click', async () => {
+  if (soundStarting) return;
+  soundStarting = true;
   soundButton.disabled = true;
   clearTimeout(suspendTimer);
   try {
     if (!soundEnabled) {
-      if (!audioContext) createAmbience();
+      if (!audioContext || audioContext.state === 'closed') createAmbience();
       await audioContext.resume();
+      if (audioContext.state !== 'running') throw new Error('Audio not running');
       const now = audioContext.currentTime;
       masterGain.gain.cancelScheduledValues(now);
-      masterGain.gain.setTargetAtTime(.11, now, .35);
+      masterGain.gain.setTargetAtTime(.55, now, .09);
       soundEnabled = true;
       soundMessage = 'Sonido ambiental activado.';
+      nextBeat = now + .025;
+      step = 0;
+      scheduleMusic();
+      clearInterval(musicTimer);
+      musicTimer = setInterval(scheduleMusic, 45);
     } else {
       soundEnabled = false;
-      masterGain.gain.setTargetAtTime(0, audioContext.currentTime, .12);
+      clearInterval(musicTimer);
+      masterGain.gain.cancelScheduledValues(audioContext.currentTime);
+      masterGain.gain.setTargetAtTime(0, audioContext.currentTime, .06);
       soundMessage = 'Sonido ambiental desactivado.';
       suspendTimer = setTimeout(() => {
         if (!soundEnabled && audioContext.state === 'running') audioContext.suspend().catch(() => {});
-      }, 700);
+      }, 450);
     }
-  } catch {
+  } catch (error) {
     soundEnabled = false;
+    clearInterval(musicTimer);
+    if (masterGain && audioContext) masterGain.gain.setTargetAtTime(0, audioContext.currentTime, .03);
     soundMessage = 'El navegador no pudo iniciar el sonido.';
+    console.warn('Portfolio audio:', error);
   } finally {
+    soundStarting = false;
     soundButton.disabled = false;
     updateSoundUI();
   }
