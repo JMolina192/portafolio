@@ -6,7 +6,8 @@ Portafolio web de Jean Molina, estudiante de Ingeniería de Sistemas y aprendiz 
 
 - Presentación personal y formación académica.
 - Habilidades: Python, JavaScript, HTML, CSS, SQL y GitHub.
-- Tres proyectos con enlaces a sus repositorios públicos.
+- Cuatro proyectos con enlaces a sus páginas web y repositorios públicos.
+- Tarjeta de perfil animada con CSS, compatible con la preferencia de movimiento reducido.
 - Contacto mediante correo electrónico, LinkedIn y GitHub.
 - Diseño oscuro adaptable a computadores, tabletas y teléfonos.
 - Navegación móvil, enlaces accesibles y opción para copiar el correo.
@@ -32,11 +33,12 @@ Para probar todas las funciones, incluida la copia al portapapeles, es recomenda
 
 ## Proyectos
 
-| Proyecto | Repositorio |
-| --- | --- |
-| Calculadora sencilla | [Código](https://github.com/JMolina192/calculadora-sencilla) |
-| Calculadora matemática | [Código](https://github.com/JMolina192/calculadora-matematica) |
-| Mi primera web: Halo | [Código](https://github.com/JMolina192/P-gina-Web-Halo) |
+| Proyecto | Página web | Repositorio |
+| --- | --- | --- |
+| Calculadora sencilla | [Ver página](https://jmolina192.github.io/calculadora-sencilla/) | [Código](https://github.com/JMolina192/calculadora-sencilla) |
+| Calculadora matemática | [Ver página](https://jmolina192.github.io/calculadora-matematica/) | [Código](https://github.com/JMolina192/calculadora-matematica) |
+| Mi primera web: Halo | [Ver página](https://jmolina192.github.io/P-gina-Web-Halo/) | [Código](https://github.com/JMolina192/P-gina-Web-Halo) |
+| Portafolio personal | [Ver página](https://jmolina192.github.io/portafolio/) | [Código](https://github.com/JMolina192/portafolio) |
 
 ## Publicación en GitHub Pages
 
