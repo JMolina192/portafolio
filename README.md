@@ -9,7 +9,7 @@ Portafolio web de Jean Molina, estudiante de Ingeniería de Sistemas y aprendiz 
 - Cuatro proyectos con enlaces a sus páginas web y repositorios públicos.
 - Tarjeta de perfil animada con CSS, compatible con la preferencia de movimiento reducido.
 - Selector español/inglés con preferencia de idioma guardada localmente.
-- Night Circuit: pista instrumental original de estilo retro-funk suave (92 BPM), sintetizada con Web Audio, con bajo, acordes y percusión ligera. El sonido está desactivado al abrir la página y se controla con el botón ON/OFF. No utiliza grabaciones musicales externas.
+- Reproductor visible del video oficial de Billie Jean de Michael Jackson en YouTube, cargado únicamente al pulsar Música. El usuario puede detenerlo cerrando el panel y ajustar el volumen en el reproductor. La reproducción depende de las políticas de YouTube y del navegador; no se aloja ninguna grabación en este repositorio.
 - Rastro de partículas del cursor con Canvas, deshabilitado en dispositivos táctiles y con movimiento reducido.
 - Contacto mediante correo electrónico, LinkedIn y GitHub.
 - Diseño oscuro adaptable a computadores, tabletas y teléfonos.
