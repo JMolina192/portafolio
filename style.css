@@ -83,3 +83,8 @@
 #music-frame iframe{display:block;width:100%;aspect-ratio:16/9;min-height:200px;border:0;border-radius:5px;background:#000}
 .music-panel p{font-size:.75rem;color:var(--muted);margin:8px 0}
 .music-panel>a{font-size:.78rem;color:var(--accent);text-decoration:underline}
+
+.hero-music{margin-top:13px}
+.hero-music a{display:inline-flex;align-items:center;gap:9px;color:var(--accent);border:1px solid #36594f;background:#14272d;border-radius:8px;padding:8px 13px;font-size:.85rem;font-weight:650}
+.hero-music a:hover{background:#1b393b}
+.hero-music svg{width:18px;height:18px;flex:none}

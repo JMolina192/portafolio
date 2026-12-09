@@ -78,6 +78,8 @@ const translations = {
   "No se pudo copiar automáticamente. Selecciona el correo para copiarlo.": "Could not copy automatically. Select the email address to copy it.",
   "Sonido": "Sound",
   "Música de fondo": "Background music",
+  "Escuchar Billie Jean": "Listen to Billie Jean",
+  "Abrir reproductor de música": "Open music player",
   "Cerrar reproductor": "Close player",
   "Si no comienza automáticamente, pulsa reproducir. Puedes ajustar el volumen en el reproductor.": "If playback does not start automatically, press play. Adjust the volume in the player.",
   "Abrir video oficial en YouTube": "Open official video on YouTube",
@@ -185,19 +187,6 @@ document.querySelectorAll('[aria-label], [title], meta[name="description"]').for
   }
 });
 const spanishTitle = document.title;
-let soundEnabled = false;
-let soundMessage = '';
-function updateSoundUI() {
-  const label = tr(soundEnabled ? 'Desactivar sonido ambiental' : 'Activar sonido ambiental');
-  soundButton.setAttribute('aria-pressed', String(soundEnabled));
-  soundButton.setAttribute('aria-label', label);
-  soundButton.title = label;
-  soundLabel.textContent = language === 'es' ? (soundEnabled ? 'Cerrar música' : 'Música') : (soundEnabled ? 'Close music' : 'Music');
-  const playerLabel = language === 'es' ? (soundEnabled ? 'Cerrar reproductor' : 'Abrir reproductor de música') : (soundEnabled ? 'Close player' : 'Open music player');
-  soundButton.setAttribute('aria-label', playerLabel);
-  soundButton.title = playerLabel;
-  soundStatus.textContent = soundMessage ? tr(soundMessage) : '';
-}
 function setLanguage(next) {
   language = next === 'en' ? 'en' : 'es';
   document.documentElement.lang = language;
@@ -212,52 +201,13 @@ function setLanguage(next) {
   languageButton.setAttribute('aria-label', targetLabel);
   menuButton.setAttribute('aria-label', tr(navigation.classList.contains('open') ? 'Cerrar menú' : 'Abrir menú'));
   if (copyMessage) copyStatus.textContent = tr(copyMessage);
-  updateSoundUI();
+  document.dispatchEvent(new Event('portfolio-language-change'));
   try { localStorage.setItem('portfolio-language', language); } catch {}
 }
 languageButton.addEventListener('click', () => setLanguage(language === 'es' ? 'en' : 'es'));
 let savedLanguage = 'es';
 try { savedLanguage = localStorage.getItem('portfolio-language') || 'es'; } catch {}
 setLanguage(savedLanguage);
-
-// Reproductor oficial de YouTube. Se carga únicamente por petición del visitante.
-const musicPanel = document.querySelector('#music-panel');
-const musicFrame = document.querySelector('#music-frame');
-const musicClose = document.querySelector('#music-close');
-function closeMusic() {
-  musicFrame.replaceChildren();
-  musicPanel.hidden = true;
-  soundEnabled = false;
-  soundMessage = 'Sonido ambiental desactivado.';
-  updateSoundUI();
-}
-function openMusic() {
-  const player = document.createElement('iframe');
-  player.src = 'https://www.youtube-nocookie.com/embed/Zi_XLOBDo_Y?autoplay=1&controls=1&playsinline=1&loop=1&playlist=Zi_XLOBDo_Y&rel=0';
-  player.title = 'Michael Jackson — Billie Jean (Official Video)';
-  player.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-  player.allowFullscreen = true;
-  player.referrerPolicy = 'strict-origin-when-cross-origin';
-  musicFrame.replaceChildren(player);
-  musicPanel.hidden = false;
-  soundEnabled = true;
-  soundMessage = '';
-  updateSoundUI();
-}
-soundButton.addEventListener('click', () => {
-  if (soundEnabled) closeMusic();
-  else openMusic();
-});
-musicClose.addEventListener('click', () => {
-  closeMusic();
-  soundButton.focus();
-});
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && !musicPanel.hidden) {
-    closeMusic();
-    soundButton.focus();
-  }
-});
 
 // Rastro tecnológico. No captura clics; se desactiva en pantallas táctiles y movimiento reducido.
 const trailCanvas = document.querySelector('#cursor-trail');
