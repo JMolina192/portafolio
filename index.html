@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portafolio de Jean Molina, estudiante de Ingeniería de Sistemas y aprendiz de Análisis y Desarrollo de Software. Proyectos, habilidades y contacto.">
+  <meta name="theme-color" content="#0b101b">
+  <title>Jean Molina | Portafolio de desarrollo de software</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#inicio">Saltar al contenido</a>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="#inicio" aria-label="Jean Molina, inicio"><span class="brand-mark">JM<span>.</span></span><span>Jean Molina</span></a>
+      <button class="menu-toggle" type="button" aria-controls="navigation" aria-expanded="false" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+      <nav id="navigation" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a><a href="#sobre-mi">Sobre mí</a><a href="#habilidades">Habilidades</a><a href="#proyectos">Proyectos</a><a class="nav-contact" href="#contacto">Contacto <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+  <main id="inicio">
+    <section class="hero container" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span> PORTAFOLIO PERSONAL · DESARROLLO DE SOFTWARE</p>
+        <h1 id="hero-title">Hola, soy<br><span>Jean Molina.</span></h1>
+        <p class="hero-role">Ingeniería de Sistemas <span> / </span> ADSO</p>
+        <p class="hero-description">Me apasiona la tecnología, la programación y el aprendizaje continuo. Estoy construyendo mi camino como desarrollador de software, transformando conocimientos en proyectos funcionales.</p>
+        <div class="hero-actions"><a class="button primary" href="#proyectos">Ver mis proyectos <span aria-hidden="true">↘</span></a><a class="button secondary" href="#contacto">Contactarme <span aria-hidden="true">↗</span></a></div>
+        <div class="socials"><a href="https://github.com/JMolina192" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><span aria-hidden="true">/</span><a href="https://www.linkedin.com/in/jean-carlo-molina-hern%C3%A1ndez-399172416/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div>
+        <div class="terminal">
+          <div class="terminal-bar"><span class="terminal-dots"><i></i><i></i><i></i></span><span>perfil.js</span><span class="terminal-icon">&lt;/&gt;</span></div>
+          <div class="terminal-body">
+            <div class="monogram">JM<span>.</span></div>
+            <div class="code-lines"><p><span class="code-purple">const</span> developer = {</p><p>&nbsp;&nbsp;nombre: <span class="code-green">"Jean Molina"</span>,</p><p>&nbsp;&nbsp;enfoque: <span class="code-green">"Software"</span>,</p><p>&nbsp;&nbsp;estado: <span class="code-green">"Aprendiendo"</span></p><p>};<span class="cursor"></span></p></div>
+          </div>
+          <div class="terminal-footer"><span class="dot"></span> En constante formación <span>01 / 03</span></div>
+        </div>
+      </div>
+    </section>
+    <div class="stats container" aria-label="Resumen del portafolio"><div><strong>03</strong><span>Proyectos de aprendizaje</span></div><div><strong>06</strong><span>Tecnologías y herramientas</span></div><div><strong>01</strong><span>Objetivo: seguir creciendo</span></div></div>
+    <section class="section container" id="sobre-mi">
+      <div class="section-label"><span>01</span> SOBRE MÍ</div>
+      <div class="about-grid">
+        <div><h2>Aprender, crear<br>y <span>mejorar.</span></h2><p class="section-intro">Mi formación combina el interés por los sistemas, la lógica de programación y el desarrollo de soluciones digitales.</p></div>
+        <div class="about-details"><p>Soy Jean Molina, estudiante de Ingeniería de Sistemas y aprendiz de Análisis y Desarrollo de Software (ADSO). Me interesa comprender cómo funcionan las aplicaciones y desarrollar soluciones que sean útiles, organizadas y fáciles de usar.</p><p>Actualmente estoy fortaleciendo mis conocimientos en programación, desarrollo web, bases de datos y control de versiones. Mi objetivo es seguir creciendo como profesional mediante la práctica, la curiosidad y el aprendizaje constante.</p><div class="education"><span class="small-label">FORMACIÓN</span><strong>Ingeniería de Sistemas</strong><span>Formación académica</span><strong>Análisis y Desarrollo de Software (ADSO)</strong><span>Aprendiz de desarrollo de software</span></div></div>
+      </div>
+    </section>
+    <section class="section container" id="habilidades">
+      <div class="section-label"><span>02</span> HABILIDADES</div><h2>Mi caja de herramientas<span>.</span></h2><p class="section-intro">Tecnologías que utilizo y sigo aprendiendo durante mi formación.</p>
+      <div class="skills-grid">
+        <article class="skill"><span class="skill-icon blue">Py</span><h3>Python</h3><p>Programación y lógica</p></article>
+        <article class="skill"><span class="skill-icon yellow">JS</span><h3>JavaScript</h3><p>Interactividad web</p></article>
+        <article class="skill"><span class="skill-icon orange">&lt;/&gt;</span><h3>HTML</h3><p>Estructura web</p></article>
+        <article class="skill"><span class="skill-icon blue">#</span><h3>CSS</h3><p>Diseño y estilos</p></article>
+        <article class="skill"><span class="skill-icon purple">SQL</span><h3>SQL</h3><p>Bases de datos</p></article>
+        <article class="skill"><span class="skill-icon gray">Git</span><h3>GitHub</h3><p>Control de versiones</p></article>
+      </div>
+    </section>
+    <section class="section container" id="proyectos">
+      <div class="section-label"><span>03</span> PROYECTOS</div><h2>Del código a la práctica<span>.</span></h2><p class="section-intro">Una selección de los proyectos desarrollados durante mi proceso de aprendizaje.</p>
+      <div class="projects-grid">
+        <article class="project"><div class="project-art art-calc" aria-hidden="true"><span class="art-number">01 / WEB</span><div class="mini-calc"><div class="calc-display">12 + 4 = 16</div><div class="calc-keys"><i>+</i><i>−</i><i>×</i><i>÷</i></div></div></div><div class="project-body"><h3>Calculadora sencilla</h3><p>Aplicación web para realizar sumas, restas, multiplicaciones y divisiones, con validación de datos.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="project-link" href="https://github.com/JMolina192/calculadora-sencilla" target="_blank" rel="noopener noreferrer" aria-label="Ver código de Calculadora sencilla en GitHub">Ver repositorio <span aria-hidden="true">↗</span></a></div></article>
+        <article class="project"><div class="project-art art-math" aria-hidden="true"><span class="art-number">02 / WEB</span><div class="math-visual"><svg viewBox="0 0 160 100" fill="none"><path d="M30 12V85H140Z" stroke="currentColor" stroke-width="2.5"/><path d="M30 72H43V85" stroke="currentColor" stroke-width="2"/><text x="16" y="50">3</text><text x="82" y="99">4</text><text x="95" y="38">5</text></svg><span>√(3² + 4²) = 5</span></div></div><div class="project-body"><h3>Calculadora matemática</h3><p>Resolución de ejercicios matemáticos con fórmulas, procedimiento paso a paso y resultados.</p><div class="tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div><a class="project-link" href="https://github.com/JMolina192/calculadora-matematica" target="_blank" rel="noopener noreferrer" aria-label="Ver código de Calculadora matemática en GitHub">Ver repositorio <span aria-hidden="true">↗</span></a></div></article>
+        <article class="project"><div class="project-art art-halo" aria-hidden="true"><span class="art-number">03 / WEB</span><div class="halo-visual"><div class="halo-ring"></div><span>HALO</span><small>MI PRIMERA WEB</small></div></div><div class="project-body"><h3>Mi primera web: Halo</h3><p>Proyecto de página web temática sobre Halo, realizado como parte de mi aprendizaje de desarrollo web.</p><div class="tags"><span>HTML</span><span>CSS</span></div><a class="project-link" href="https://github.com/JMolina192/P-gina-Web-Halo" target="_blank" rel="noopener noreferrer" aria-label="Ver código de Mi primera web Halo en GitHub">Ver repositorio <span aria-hidden="true">↗</span></a></div></article>
+      </div>
+      <a class="all-projects" href="https://github.com/JMolina192?tab=repositories" target="_blank" rel="noopener noreferrer">Explorar todos mis repositorios en GitHub <span aria-hidden="true">↗</span></a>
+    </section>
+    <section class="section container" id="contacto">
+      <div class="contact-panel"><div class="section-label"><span>04</span> CONTACTO</div><div class="contact-grid"><div><h2>Hablemos<span>.</span></h2><p>Estoy abierto a aprender, compartir conocimientos y conectar con personas interesadas en la tecnología y el desarrollo de software.</p></div><div class="contact-links"><div class="email-row"><a href="mailto:jean.molinahc@gmail.com"><small>Correo electrónico</small><strong>jean.molinahc@gmail.com</strong></a><button type="button" id="copy-email" aria-label="Copiar dirección de correo" title="Copiar correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></div><span id="copy-status" class="copy-status" role="status"></span><a class="contact-link" href="https://www.linkedin.com/in/jean-carlo-molina-hern%C3%A1ndez-399172416/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span aria-hidden="true">↗</span></a><a class="contact-link" href="https://github.com/JMolina192" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span aria-hidden="true">↗</span></a></div></div></div>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="container footer-wrap"><span>© <span id="year">2026</span> Jean Molina</span><span>Portafolio personal · HTML, CSS y JavaScript</span><a href="#inicio">Volver arriba ↑</a></div></footer>
+</body>
+</html>
