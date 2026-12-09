@@ -9,7 +9,7 @@ Portafolio web de Jean Molina, estudiante de Ingeniería de Sistemas y aprendiz 
 - Cuatro proyectos con enlaces a sus páginas web y repositorios públicos.
 - Tarjeta de perfil animada con CSS, compatible con la preferencia de movimiento reducido.
 - Selector español/inglés con preferencia de idioma guardada localmente.
-- Reproductor visible del video oficial de Billie Jean de Michael Jackson en YouTube, cargado únicamente al pulsar Música o Escuchar Billie Jean. El usuario puede detenerlo cerrando el panel y ajustar el volumen en el reproductor. La reproducción depende de las políticas de YouTube y del navegador; no se aloja ninguna grabación en este repositorio.
+- Música de fondo mediante audio HTML5: reproducción en bucle, volumen inicial al 25 %, botón ON/OFF, sin ventanas ni reproductores externos. Para habilitarla, colocar un archivo MP3 autorizado llamado `background.mp3` en la raíz del repositorio.
 - Rastro de partículas del cursor con Canvas, deshabilitado en dispositivos táctiles y con movimiento reducido.
 - Contacto mediante correo electrónico, LinkedIn y GitHub.
 - Diseño oscuro adaptable a computadores, tabletas y teléfonos.

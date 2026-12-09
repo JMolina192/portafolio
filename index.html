@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#0b101b">
   <title>Jean Molina | Portafolio de desarrollo de software</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=6">
-  <script src="music.js?v=6" defer></script>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script src="music.js?v=7" defer></script>
   <script src="script.js?v=6" defer></script>
 </head>
 <body>
@@ -23,7 +23,7 @@
       </nav>
       <div class="site-tools" aria-label="Preferencias del sitio">
         <button id="language-toggle" class="tool-button" type="button" aria-label="Switch to English" title="Switch to English"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/></svg><span id="language-code">EN</span></button>
-        <button id="sound-toggle" class="tool-button" type="button" aria-pressed="false" aria-label="Abrir reproductor de música" title="Abrir reproductor de música"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sound-muted" d="m16 10 5 5m0-5-5 5"/><path class="sound-playing" d="M16 9q4 3 0 6m3-9q7 6 0 12"/></svg><span id="sound-label">Música</span><span class="sound-dot"></span></button>
+        <button id="sound-toggle" class="tool-button" type="button" aria-pressed="false" aria-label="Abrir reproductor de música" title="Abrir reproductor de música"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z"/><path class="sound-muted" d="m16 10 5 5m0-5-5 5"/><path class="sound-playing" d="M16 9q4 3 0 6m3-9q7 6 0 12"/></svg><span id="sound-label">OFF</span><span class="sound-dot"></span></button>
       </div>
       <span id="sound-status" class="visually-hidden" role="status"></span>
     </div>
@@ -36,7 +36,6 @@
         <p class="hero-role">Ingeniería de Sistemas <span> / </span> ADSO</p>
         <p class="hero-description">Me apasiona la tecnología, la programación y el aprendizaje continuo. Estoy construyendo mi camino como desarrollador de software, transformando conocimientos en proyectos funcionales.</p>
         <div class="hero-actions"><a class="button primary" href="#proyectos">Ver mis proyectos <span aria-hidden="true">↘</span></a><a class="button secondary" href="#contacto">Contactarme <span aria-hidden="true">↗</span></a></div>
-        <div class="hero-music"><a id="hero-music-link" href="https://www.youtube.com/watch?v=Zi_XLOBDo_Y" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M9 18V5l12-2v13"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/></svg><span>Escuchar Billie Jean</span><span aria-hidden="true">↗</span></a></div>
         <div class="socials"><a href="https://github.com/JMolina192" target="_blank" rel="noopener noreferrer">GitHub <span aria-hidden="true">↗</span></a><span aria-hidden="true">/</span><a href="https://www.linkedin.com/in/jean-carlo-molina-hern%C3%A1ndez-399172416/" target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a></div>
       </div>
       <div class="hero-art" aria-hidden="true">
@@ -96,11 +95,6 @@
     </section>
   </main>
   <footer class="site-footer"><div class="container footer-wrap"><span>© <span id="year">2026</span> Jean Molina</span><span>Portafolio personal · HTML, CSS y JavaScript</span><a href="#inicio">Volver arriba ↑</a></div></footer>
-  <aside id="music-panel" class="music-panel" aria-label="Música de fondo" hidden>
-    <div class="music-panel-heading"><div><small>Música de fondo</small><strong>Billie Jean · Michael Jackson</strong></div><button id="music-close" type="button" class="tool-button" aria-label="Cerrar reproductor" title="Cerrar reproductor">✕</button></div>
-    <div id="music-frame"></div>
-    <p>Si no comienza automáticamente, pulsa reproducir. Puedes ajustar el volumen en el reproductor.</p>
-    <a href="https://www.youtube.com/watch?v=Zi_XLOBDo_Y" target="_blank" rel="noopener noreferrer">Abrir video oficial en YouTube</a>
-  </aside>
+  <audio id="background-audio" src="background.mp3" preload="none" loop hidden></audio>
 </body>
 </html>
