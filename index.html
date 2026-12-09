@@ -7,9 +7,10 @@
   <meta name="theme-color" content="#0b101b">
   <title>Jean Molina | Portafolio de desarrollo de software</title>
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=7">
-  <script src="music.js?v=8" defer></script>
-  <script src="script.js?v=6" defer></script>
+  <link rel="stylesheet" href="style.css?v=9">
+  <script src="music.js?v=9" defer></script>
+  <script src="script.js?v=9" defer></script>
+  <script src="contact.js?v=9" defer></script>
 </head>
 <body>
   <canvas id="cursor-trail" aria-hidden="true"></canvas>
@@ -91,10 +92,35 @@
       <a class="all-projects" href="https://github.com/JMolina192?tab=repositories" target="_blank" rel="noopener noreferrer">Explorar todos mis repositorios en GitHub <span aria-hidden="true">↗</span></a>
     </section>
     <section class="section container" id="contacto">
-      <div class="contact-panel"><div class="section-label"><span>04</span> CONTACTO</div><div class="contact-grid"><div><h2>Hablemos<span>.</span></h2><p>Estoy abierto a aprender, compartir conocimientos y conectar con personas interesadas en la tecnología y el desarrollo de software.</p></div><div class="contact-links"><div class="email-row"><a href="mailto:jean.molinahc@gmail.com"><small>Correo electrónico</small><strong>jean.molinahc@gmail.com</strong></a><button type="button" id="copy-email" aria-label="Copiar dirección de correo" title="Copiar correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></div><span id="copy-status" class="copy-status" role="status"></span><a class="contact-link" href="https://www.linkedin.com/in/jean-carlo-molina-hern%C3%A1ndez-399172416/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span aria-hidden="true">↗</span></a><a class="contact-link" href="https://github.com/JMolina192" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span aria-hidden="true">↗</span></a></div></div></div>
+      <div class="contact-panel"><div class="section-label"><span>04</span> CONTACTO</div><div class="contact-grid"><div><h2>Hablemos<span>.</span></h2><p>Estoy abierto a aprender, compartir conocimientos y conectar con personas interesadas en la tecnología y el desarrollo de software.</p></div><div class="contact-links"><div class="email-row"><a href="mailto:jean.molinahc@gmail.com"><small>Correo electrónico</small><strong>jean.molinahc@gmail.com</strong></a><button type="button" id="copy-email" aria-label="Copiar dirección de correo" title="Copiar correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg></button></div><span id="copy-status" class="copy-status" role="status"></span><a class="contact-link" href="https://www.linkedin.com/in/jean-carlo-molina-hern%C3%A1ndez-399172416/" target="_blank" rel="noopener noreferrer"><span>LinkedIn</span><span aria-hidden="true">↗</span></a><a class="contact-link" href="https://github.com/JMolina192" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span aria-hidden="true">↗</span></a></div></div>
+        <div class="contact-form-wrap">
+          <div class="contact-form-intro"><h3>Envíame un mensaje</h3><p>¿Tienes una idea, pregunta o propuesta? Escríbeme.</p></div>
+          <form id="contact-form" class="contact-form">
+            <div class="contact-field"><label for="sender-email">Tu correo electrónico</label><input id="sender-email" name="email" type="email" autocomplete="email" placeholder="nombre@correo.com" maxlength="254" required></div>
+            <div class="contact-field"><label for="email-subject">Asunto</label><input id="email-subject" name="subject" type="text" placeholder="¿De qué quieres hablar?" maxlength="150" required></div>
+            <div class="contact-field contact-full"><label for="email-message">Mensaje</label><textarea id="email-message" name="message" rows="5" placeholder="Escribe tu mensaje aquí..." maxlength="2500" required></textarea></div>
+            <div class="contact-full contact-form-actions"><button class="button primary" type="submit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4 20-7ZM22 2 11 13"/></svg><span>Preparar correo</span></button><span>Se abrirá tu aplicación de correo para que puedas enviarlo.</span></div>
+            <p id="contact-status" class="contact-full" role="status"></p>
+          </form>
+        </div>
+      </div>
     </section>
   </main>
   <footer class="site-footer"><div class="container footer-wrap"><span>© <span id="year">2026</span> Jean Molina</span><span>Portafolio personal · HTML, CSS y JavaScript</span><a href="#inicio">Volver arriba ↑</a></div></footer>
   <audio id="background-audio" src="background.mp3" preload="none" loop hidden></audio>
+  <aside id="mini-player" class="mini-player" aria-label="Reproductor de música" hidden>
+    <div class="mini-player-header"><span class="now-playing"><span class="dot"></span><span id="player-state">Reproduciendo</span></span><button id="player-minimize" class="player-icon" type="button" aria-label="Ocultar reproductor" title="Ocultar reproductor">−</button></div>
+    <div class="track-row">
+      <img class="track-cover" src="track-cover.svg" width="76" height="76" alt="Portada gráfica de Billie Jean">
+      <div class="track-info"><strong>Billie Jean</strong><span>Michael Jackson</span><small>Rafhy Promo Mix</small></div>
+      <button id="player-play" class="player-play" type="button" aria-label="Pausar música" title="Pausar música"><svg class="player-pause-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="player-play-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l12-7z"/></svg></button>
+    </div>
+    <label class="visually-hidden" for="player-progress">Progreso de reproducción</label>
+    <input id="player-progress" class="player-range" type="range" min="0" max="1000" value="0" disabled>
+    <div class="player-time"><span id="player-current">0:00</span><span id="player-duration">--:--</span></div>
+    <div class="player-volume"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4zM16 9q4 3 0 6m3-9q7 6 0 12"/></svg><label class="visually-hidden" for="player-volume">Volumen</label><input id="player-volume" class="player-range" type="range" min="0" max="100" value="65"><output id="player-volume-value" for="player-volume">65%</output></div>
+    <button id="player-stop" type="button" class="player-stop">Apagar música</button>
+  </aside>
+  <button id="player-show" class="player-show" type="button" hidden aria-label="Mostrar reproductor" title="Mostrar reproductor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 18V5l12-2v13"/><ellipse cx="6" cy="18" rx="3" ry="2"/><ellipse cx="18" cy="16" rx="3" ry="2"/></svg></button>
 </body>
 </html>

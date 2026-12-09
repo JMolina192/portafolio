@@ -9,9 +9,9 @@ Portafolio web de Jean Molina, estudiante de Ingeniería de Sistemas y aprendiz 
 - Cuatro proyectos con enlaces a sus páginas web y repositorios públicos.
 - Tarjeta de perfil animada con CSS, compatible con la preferencia de movimiento reducido.
 - Selector español/inglés con preferencia de idioma guardada localmente.
-- Música de fondo mediante audio HTML5: reproducción en bucle, volumen inicial al 65 %, botón ON/OFF, sin ventanas ni reproductores externos. Para habilitarla, colocar un archivo MP3 autorizado llamado `background.mp3` en la raíz del repositorio.
+- Música de fondo mediante audio HTML5: reproducción en bucle, volumen inicial al 65 %, botón ON/OFF y minirreproductor local con portada gráfica, pausa, progreso, volumen y opción de minimizar, sin servicios externos. Para habilitarla, colocar un archivo MP3 autorizado llamado `background.mp3` en la raíz del repositorio.
 - Rastro de partículas del cursor con Canvas, deshabilitado en dispositivos táctiles y con movimiento reducido.
-- Contacto mediante correo electrónico, LinkedIn y GitHub.
+- Contacto mediante correo electrónico, LinkedIn y GitHub, con formulario bilingüe (correo de contacto, asunto y mensaje) que abre un borrador mediante mailto; no envía mensajes automáticamente ni almacena los datos.
 - Diseño oscuro adaptable a computadores, tabletas y teléfonos.
 - Navegación móvil, enlaces accesibles y opción para copiar el correo.
 

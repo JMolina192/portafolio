@@ -1,6 +1,23 @@
 'use strict';
 
 const translations = {
+  "Envíame un mensaje": "Send me a message",
+  "¿Tienes una idea, pregunta o propuesta? Escríbeme.": "Have an idea, question or proposal? Write to me.",
+  "Tu correo electrónico": "Your email address",
+  "Asunto": "Subject",
+  "Mensaje": "Message",
+  "nombre@correo.com": "name@email.com",
+  "¿De qué quieres hablar?": "What would you like to discuss?",
+  "Escribe tu mensaje aquí...": "Write your message here...",
+  "Preparar correo": "Prepare email",
+  "Se abrirá tu aplicación de correo para que puedas enviarlo.": "Your email app will open so you can send the message.",
+  "Reproductor de música": "Music player",
+  "Portada gráfica de Billie Jean": "Billie Jean graphic artwork",
+  "Progreso de reproducción": "Playback progress",
+  "Volumen": "Volume",
+  "Apagar música": "Turn music off",
+  "Ocultar reproductor": "Hide player",
+  "Mostrar reproductor": "Show player",
   "Saltar al contenido": "Skip to content",
   "Inicio": "Home",
   "Sobre mí": "About me",
@@ -179,9 +196,9 @@ while (textWalker.nextNode()) {
   }
 }
 const translatableAttrs = [];
-document.querySelectorAll('[aria-label], [title], meta[name="description"]').forEach(element => {
+document.querySelectorAll('[aria-label], [title], [placeholder], [alt], meta[name="description"]').forEach(element => {
   if (element === menuButton || element.closest('.site-tools')) return;
-  for (const attr of ['aria-label', 'title', 'content']) {
+  for (const attr of ['aria-label', 'title', 'content', 'placeholder', 'alt']) {
     const key = element.getAttribute(attr);
     if (key && Object.hasOwn(translations, key)) translatableAttrs.push({ element, attr, key });
   }
